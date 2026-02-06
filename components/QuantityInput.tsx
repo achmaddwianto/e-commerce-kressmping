@@ -1,13 +1,3 @@
-// *********************
-// Role of the component: Quantity input for incrementing and decrementing product quantity on the single product page
-// Name of the component: QuantityInput.tsx
-// Developer: Aleksandar Kuzmanovic
-// Version: 1.0
-// Component call: <QuantityInput quantityCount={quantityCount} setQuantityCount={setQuantityCount} />
-// Input parameters: QuantityInputProps interface
-// Output: one number input and two buttons
-// *********************
-
 "use client";
 
 import React from "react";
@@ -19,9 +9,10 @@ interface QuantityInputProps {
   setQuantityCount: React.Dispatch<React.SetStateAction<number>>;
 }
 
-const QuantityInput = ({quantityCount, setQuantityCount} : QuantityInputProps) => {
-
-
+const QuantityInput = ({
+  quantityCount,
+  setQuantityCount,
+}: QuantityInputProps) => {
   const handleQuantityChange = (actionName: string): void => {
     if (actionName === "plus") {
       setQuantityCount(quantityCount + 1);
@@ -32,7 +23,7 @@ const QuantityInput = ({quantityCount, setQuantityCount} : QuantityInputProps) =
 
   return (
     <div className="flex items-center gap-x-4 max-[500px]:justify-center">
-      <p className="text-xl">Quantity: </p>
+      <p className="text-xl">Kuantitas: </p>
 
       <div className="flex items-center gap-1">
         <button
@@ -48,7 +39,7 @@ const QuantityInput = ({quantityCount, setQuantityCount} : QuantityInputProps) =
           id="Quantity"
           disabled={true}
           value={quantityCount}
-          className="h-10 w-24 rounded border-gray-200 sm:text-sm"
+          className="h-10 w-24 text-center border-gray-200 sm:text-sm"
         />
 
         <button

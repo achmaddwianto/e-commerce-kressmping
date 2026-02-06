@@ -1,26 +1,46 @@
-import Link from 'next/link'
- 
+import Link from "next/link";
+import { FaExclamationTriangle, FaHeadset, FaHome } from "react-icons/fa";
+
 export default function NotFound() {
   return (
-    <>
-      <main className="grid min-h-full place-items-center bg-white px-6 py-24 sm:py-32 lg:px-8">
-        <div className="text-center">
-          <p className="text-lg font-semibold bg-blue-500  text-white border border-1 border-black py-2 rounded-full w-16 mx-auto">404</p>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-black sm:text-5xl">Page not found</h1>
-          <p className="mt-6 text-base leading-7 text-black">Sorry, we couldn’t find the page you’re looking for.</p>
-          <div className="mt-10 flex items-center justify-center gap-x-6 max-[350px]:flex-col max-[350px]:gap-y-5">
+    <div className=" flex items-center justify-center px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full space-y-8 text-center">
+        {/* 404 Icon and Number */}
+        <div className="space-y-6">
+          <div className="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 shadow-lg">
+            <FaExclamationTriangle className="h-12 w-12 text-white" />
+          </div>
+
+          <div className="space-y-2">
+            <div className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-red-100 border border-red-200">
+              <span className="text-2xl font-bold text-red-600">404</span>
+            </div>
+            <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+              Halaman Tidak Ditemukan
+            </h1>
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="space-y-4">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/"
-              className="rounded-md bg-blue-500 border border-1 border-black px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:text-blue-500 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5"
             >
-              Go back home
-            </Link>
-            <Link href="#" className="text-sm font-semibold text-black hover:underline hover:underline-offset-4">
-              Contact support <span aria-hidden="true">&rarr;</span>
+              <FaHome className="h-5 w-5 mr-2" />
+              Kembali ke Beranda
             </Link>
           </div>
         </div>
-      </main>
-    </>
-  )
+
+        {/* Error Code for Debugging */}
+        <div className="pt-4">
+          <p className="text-xs text-gray-400">
+            Error Code: 404 | {new Date().toLocaleString("id-ID")}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }

@@ -22,7 +22,6 @@ const improveCategoryText = (text: string): string => {
 };
 
 const ShopPage = (slug: any) => {
-  
   return (
     <div className="text-black bg-white">
       <div className=" max-w-screen-2xl mx-auto px-10 max-sm:px-5">
@@ -34,7 +33,7 @@ const ShopPage = (slug: any) => {
               <h2 className="text-2xl font-bold max-sm:text-xl max-[400px]:text-lg uppercase">
                 {slug?.params?.slug && slug?.params?.slug[0]?.length > 0
                   ? improveCategoryText(slug?.params?.slug[0])
-                  : "All products"}
+                  : "Semua Produk"}
               </h2>
 
               <SortBy />

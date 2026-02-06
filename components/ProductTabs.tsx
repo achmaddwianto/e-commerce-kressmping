@@ -1,13 +1,3 @@
-// *********************
-// Role of the component: Single product tabs on the single product page containing product description, main product info and reviews
-// Name of the component: ProductTabs.tsx
-// Developer: Aleksandar Kuzmanovic
-// Version: 1.0
-// Component call: <ProductTabs product={product} />
-// Input parameters: { product: Product }
-// Output: Single product tabs containing product description, main product info and reviews
-// *********************
-
 "use client";
 
 import React, { useState } from "react";
@@ -28,7 +18,7 @@ const ProductTabs = ({ product }: { product: Product }) => {
           }`}
           onClick={() => setCurrentProductTab(0)}
         >
-          Description
+          Deskripsi
         </a>
         <a
           role="tab"
@@ -37,38 +27,29 @@ const ProductTabs = ({ product }: { product: Product }) => {
           }`}
           onClick={() => setCurrentProductTab(1)}
         >
-          Additional info
+          Info Tambahan
         </a>
       </div>
       <div className="pt-5">
         {currentProductTab === 0 && (
-          <p className="text-lg max-sm:text-base max-sm:text-sm">
-            {product?.description}
-          </p>
+          <p className="text-lg max-sm:text-base">{product?.description}</p>
         )}
 
         {currentProductTab === 1 && (
           <div className="overflow-x-auto">
             <table className="table text-xl text-center max-[500px]:text-base">
               <tbody>
-                {/* row 1 */}
                 <tr>
-                  <th>Manufacturer:</th>
+                  <th>Asal:</th>
                   <td>{product?.manufacturer}</td>
                 </tr>
-                {/* row 2 */}
                 <tr>
-                  <th>Category:</th>
+                  <th>Kategori:</th>
                   <td>
                     {product?.category?.name
                       ? formatCategoryName(product?.category?.name)
                       : "No category"}
                   </td>
-                </tr>
-                {/* row 3 */}
-                <tr>
-                  <th>Color:</th>
-                  <td>Silver, LightSlateGray, Blue</td>
                 </tr>
               </tbody>
             </table>

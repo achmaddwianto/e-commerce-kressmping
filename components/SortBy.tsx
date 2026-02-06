@@ -1,13 +1,3 @@
-// *********************
-// Role of the component: SortBy
-// Name of the component: SortBy.tsx
-// Developer: Aleksandar Kuzmanovic
-// Version: 1.0
-// Component call: <SortBy />
-// Input parameters: no input parameters
-// Output: select input with options for sorting by a-z, z-a, price low, price high
-// *********************
-
 "use client";
 import React from "react";
 import { useSortStore } from "@/app/_zustand/sortStore";
@@ -18,7 +8,7 @@ const SortBy = () => {
 
   return (
     <div className="flex items-center gap-x-5 max-lg:flex-col max-lg:w-full max-lg:items-start">
-      <h3 className="text-xl">Sort by:</h3>
+      <h3 className="text-xl">Urutkan:</h3>
       <select
         defaultValue={sortBy}
         onChange={(e) => changeSortBy(e.target.value)}
@@ -26,10 +16,10 @@ const SortBy = () => {
         name="sort"
       >
         <option value="defaultSort">Default</option>
-        <option value="titleAsc">Sort A-Z</option>
-        <option value="titleDesc">Sort Z-A</option>
-        <option value="lowPrice">Lowest Price</option>
-        <option value="highPrice">Highest Price</option>
+        <option value="titleAsc">A-Z</option>
+        <option value="titleDesc">Z-A</option>
+        <option value="lowPrice">Harga Terendah</option>
+        <option value="highPrice">Harga Tertinggi</option>
       </select>
     </div>
   );

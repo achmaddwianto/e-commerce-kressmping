@@ -8,7 +8,7 @@ interface Product {
   mainImage: string;
   manufacturer: string;
   categoryId: string;
-  category: {name: string}?;
+  category: { name: string }?;
   inStock: number;
 }
 
@@ -34,11 +34,14 @@ interface OtherImages {
 }
 
 interface Category {
+  productCount: number;
+  createdAt: any;
   id: string;
   name: string;
 }
 
 interface User {
+  name: any;
   id: string;
   email: string;
   password: string | null;
@@ -49,10 +52,7 @@ interface Order {
   id: string;
   adress: string;
   apartment: string;
-  company: string;
   dateTime: string;
-  email: string;
-  lastname: string;
   name: string;
   phone: string;
   postalCode: string;
@@ -60,6 +60,10 @@ interface Order {
   city: string;
   country: string;
   orderNotice: string?;
+  shippingMethod: "reguler" | "express";
+  paymentMethod: string;
+  shippingCosts: number;
+  serviceFee: number;
   total: number;
 }
 
@@ -67,7 +71,6 @@ interface SingleProductBtnProps {
   product: Product;
   quantityCount: number;
 }
-
 
 interface Category {
   id: string;

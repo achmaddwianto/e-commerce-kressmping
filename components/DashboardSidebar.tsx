@@ -1,63 +1,65 @@
-// *********************
-// Role of the component: Sidebar on admin dashboard page
-// Name of the component: DashboardSidebar.tsx
-// Developer: Aleksandar Kuzmanovic
-// Version: 1.0
-// Component call: <DashboardSidebar />
-// Input parameters: no input parameters
-// Output: sidebar for admin dashboard page
-// *********************
+"use client";
 
 import React from "react";
-import { MdDashboard } from "react-icons/md";
-import { FaTable } from "react-icons/fa6";
-import { FaRegUser } from "react-icons/fa6";
-import { FaGear } from "react-icons/fa6";
-import { FaBagShopping } from "react-icons/fa6";
-import { MdCategory } from "react-icons/md";
-
-
+import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { MdOutlineCategory, MdOutlineDashboard } from "react-icons/md";
+import { LuBoxes, LuSettings, LuShoppingBag, LuUser } from "react-icons/lu";
 
 const DashboardSidebar = () => {
+  const pathname = usePathname();
+
+  const menuItems = [
+    {
+      href: "/admin",
+      icon: <MdOutlineDashboard className="text-2xl" />,
+      label: "Dashboard",
+    },
+    {
+      href: "/admin/orders",
+      icon: <LuShoppingBag className="text-2xl" />,
+      label: "Pesanan",
+    },
+    {
+      href: "/admin/products",
+      icon: <LuBoxes className="text-2xl" />,
+      label: "Produk",
+    },
+    {
+      href: "/admin/categories",
+      icon: <MdOutlineCategory className="text-2xl" />,
+      label: "Kategori",
+    },
+    {
+      href: "/admin/users",
+      icon: <LuUser className="text-2xl" />,
+      label: "User",
+    },
+    {
+      href: "/admin/settings",
+      icon: <LuSettings className="text-2xl" />,
+      label: "Pengaturan",
+    },
+  ];
+
   return (
-    <div className="xl:w-[400px] bg-blue-500 h-full max-xl:w-full">
-      <Link href="/admin">
-        <div className="flex gap-x-2 w-full hover:bg-blue-600 cursor-pointer items-center py-6 pl-5 text-xl text-white">
-          <MdDashboard className="text-2xl" />{" "}
-          <span className="font-normal">Dashboard</span>
-        </div>
-      </Link>
-      <Link href="/admin/orders">
-        <div className="flex gap-x-2 w-full hover:bg-blue-600 cursor-pointer items-center py-6 pl-5 text-xl text-white">
-          <FaBagShopping className="text-2xl" />{" "}
-          <span className="font-normal">Orders</span>
-        </div>
-      </Link>
-      <Link href="/admin/products">
-        <div className="flex gap-x-2 w-full hover:bg-blue-600 cursor-pointer items-center py-6 pl-5 text-xl text-white">
-          <FaTable className="text-2xl" />{" "}
-          <span className="font-normal">Products</span>
-        </div>
-      </Link>
-      <Link href="/admin/categories">
-        <div className="flex gap-x-2 w-full hover:bg-blue-600 cursor-pointer items-center py-6 pl-5 text-xl text-white">
-          <MdCategory className="text-2xl" />{" "}
-          <span className="font-normal">Categories</span>
-        </div>
-      </Link>
-      <Link href="/admin/users">
-        <div className="flex gap-x-2 w-full hover:bg-blue-600 cursor-pointer items-center py-6 pl-5 text-xl text-white">
-          <FaRegUser className="text-2xl" />{" "}
-          <span className="font-normal">Users</span>
-        </div>
-      </Link>
-      <Link href="/admin/settings">
-        <div className="flex gap-x-2 w-full hover:bg-blue-600 cursor-pointer items-center py-6 pl-5 text-xl text-white">
-          <FaGear className="text-2xl" />{" "}
-          <span className="font-normal">Settings</span>
-        </div>
-      </Link>
+    <div className="xl:w-[350px] bg-white h-full max-xl:w-full">
+      {menuItems.map((item) => {
+        const isActive = pathname === item.href;
+
+        return (
+          <Link key={item.href} href={item.href}>
+            <div
+              className={`flex gap-x-6 w-full items-center py-6 pl-5 text-xl text-blue-500 cursor-pointer transition 
+                ${isActive ? "bg-gray-100 border-l-8 border-blue-500" : ""}
+                hover:bg-gray-100`}
+            >
+              {item.icon}
+              <span className="font-normal">{item.label}</span>
+            </div>
+          </Link>
+        );
+      })}
     </div>
   );
 };

@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE `category` ADD COLUMN `icon` VARCHAR(191) NULL,
+    ADD COLUMN `slug` VARCHAR(191) NULL;

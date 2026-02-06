@@ -1,63 +1,33 @@
 export const categoryMenuList = [
   {
     id: 1,
-    title: "Smart Phones",
-    src: "/smart phone icon.png",
-    href: "/shop/smart-phones"
+    title: "Super",
+    src: "/superIcon.png",
+    href: "/shop/super",
   },
   {
     id: 2,
-    title: "Tablets",
-    src: "/tablet icon.png",
-    href: "/shop/tablets"
+    title: "Kletuk",
+    src: "/kletukIcon.png",
+    href: "/shop/kletuk",
   },
   {
     id: 3,
-    title: "Mouses",
-    src: "/mouse icon.png",
-    href: "/shop/mouses"
+    title: "Matang",
+    src: "/matangIcon.png",
+    href: "/shop/matang",
   },
   {
     id: 4,
-    title: "Cameras",
-    src: "/camera icon.png",
-    href: "/shop/cameras"
+    title: "Pecahan",
+    src: "/pecahanIcon.png",
+    href: "/shop/pecahan",
   },
   {
     id: 5,
-    title: "Smart Watches",
-    src: "/smart watch.png",
-    href: "/shop/watches"
-  },
-  {
-    id: 6,
-    title: "Laptops",
-    src: "/laptop icon.png",
-    href: "/shop/laptops"
-  },
-  {
-    id: 7,
-    title: "PCs",
-    src: "/pc icon.png",
-    href: "/shop/computers"
-  },
-  {
-    id: 8,
-    title: "Printers",
-    src: "/printers icon.png",
-    href: "/shop/printers"
-  },
-  {
-    id: 9,
-    title: "Earbuds",
-    src: "/ear buds icon.png",
-    href: "/shop/earbuds"
-  },
-  {
-    id: 10,
-    title: "Head Phones",
-    src: "/headphone icon.png",
-    href: "/shop/headphones"
+    title: "Paket",
+    src: "/paketIcon.png",
+    href: "/shop/paket",
   },
 ];
 
@@ -84,25 +54,25 @@ export const incentives = [
 
 export const navigation = {
   sale: [
-    { name: "Discounts", href: "#" },
-    { name: "News", href: "#" },
-    { name: "Register Discounts", href: "#" },
+    { name: "Diskon", href: "#" },
+    { name: "Berita & Update", href: "#" },
+    { name: "Daftar untuk Promo", href: "#" },
   ],
   about: [
-    { name: "About Singitronic", href: "#" },
-    { name: "Work With Us", href: "#" },
-    { name: "Company Profile", href: "#" },
+    { name: "Tentang KressMping", href: "#" },
+    { name: "Bergabung Bersama Kami", href: "#" },
+    { name: "Profil Perusahaan", href: "#" },
   ],
   buy: [
-    { name: "Singitronic Loyalty Card", href: "#" },
-    { name: "Terms Of Use", href: "#" },
-    { name: "Privacy Policy", href: "#" },
-    { name: "Complaints", href: "#" },
-    { name: "Partners", href: "#" },
+    { name: "Kartu Member", href: "#" },
+    { name: "Syarat & Ketentuan", href: "#" },
+    { name: "Kebijakan Privasi", href: "#" },
+    { name: "Pengaduan", href: "#" },
+    { name: "Mitra & Distributor", href: "#" },
   ],
   help: [
-    { name: "Contact", href: "#" },
-    { name: "How to Buy at Singitronic", href: "#" },
+    { name: "Hubungi Kami", href: "#" },
+    { name: "Cara Belanja", href: "#" },
     { name: "FAQ", href: "#" },
   ],
 };
@@ -125,7 +95,7 @@ export const isValidCardNumber = (input: string) => {
   // test for credit card number between 13 and 19 characters
   const regex = /^\d{13,19}$/;
   return regex.test(cleanedInput);
-}
+};
 
 export const isValidCreditCardExpirationDate = (input: string) => {
   // simple expiration date format check
@@ -137,4 +107,12 @@ export const isValidCreditCardCVVOrCVC = (input: string) => {
   // simple CVV or CVC format check
   const regex = /^[0-9]{3,4}$/;
   return regex.test(input);
+};
+
+export const formatRupiah = (value: number): string => {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    minimumFractionDigits: 0,
+  }).format(value);
 };

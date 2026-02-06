@@ -6,6 +6,7 @@ import {
   SingleProductDynamicFields,
   AddToWishlistBtn,
 } from "@/components";
+import { formatRupiah } from "@/lib/utils";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import React from "react";
@@ -22,13 +23,15 @@ interface ImageItem {
 const SingleProductPage = async ({ params }: SingleProductPageProps) => {
   // sending API request for a single product with a given product slug
   const data = await fetch(
-    `http://localhost:3001/api/slugs/${params.productSlug}`
+    `http://localhost:3001/api/slugs/${params.productSlug}`,
+    { cache: "no-store" }
   );
   const product = await data.json();
 
   // sending API request for more than 1 product image if it exists
   const imagesData = await fetch(
-    `http://localhost:3001/api/images/${product.id}`
+    `http://localhost:3001/api/images/${product.id}`,
+    { cache: "no-store" }
   );
   const images = await imagesData.json();
 
@@ -42,7 +45,11 @@ const SingleProductPage = async ({ params }: SingleProductPageProps) => {
         <div className="flex justify-center gap-x-16 pt-10 max-lg:flex-col items-center gap-y-5 px-5">
           <div>
             <Image
-              src={product?.mainImage ? `/${product?.mainImage}` : "/product_placeholder.jpg"}
+              src={
+                product?.mainImage
+                  ? `/${product?.mainImage}`
+                  : "/product_placeholder.jpg"
+              }
               width={500}
               height={500}
               alt="main image"
@@ -55,7 +62,7 @@ const SingleProductPage = async ({ params }: SingleProductPageProps) => {
                   src={`/${imageItem.image}`}
                   width={100}
                   height={100}
-                  alt="laptop image"
+                  alt="main image"
                   className="w-auto h-auto"
                 />
               ))}
@@ -64,7 +71,9 @@ const SingleProductPage = async ({ params }: SingleProductPageProps) => {
           <div className="flex flex-col gap-y-7 text-black max-[500px]:text-center">
             <SingleProductRating rating={product?.rating} />
             <h1 className="text-3xl">{product?.title}</h1>
-            <p className="text-xl font-semibold">${product?.price}</p>
+            <p className="text-xl font-semibold">
+              {formatRupiah(product?.price)}
+            </p>
             <StockAvailabillity stock={94} inStock={product?.inStock} />
             <SingleProductDynamicFields product={product} />
             <div className="flex flex-col gap-y-2 max-[500px]:items-center">
@@ -96,28 +105,28 @@ const SingleProductPage = async ({ params }: SingleProductPageProps) => {
                   className="h-auto w-auto"
                 />
                 <Image
-                  src="/ae.svg"
+                  src="/bri.svg"
                   width={50}
                   height={50}
                   alt="americal express icon"
                   className="h-auto w-auto"
                 />
                 <Image
-                  src="/paypal.svg"
+                  src="/bca.svg"
                   width={50}
                   height={50}
                   alt="paypal icon"
                   className="w-auto h-auto"
                 />
                 <Image
-                  src="/dinersclub.svg"
+                  src="/mandiri.svg"
                   width={50}
                   height={50}
                   alt="diners club icon"
                   className="h-auto w-auto"
                 />
                 <Image
-                  src="/discover.svg"
+                  src="/paypal.svg"
                   width={50}
                   height={50}
                   alt="discover icon"

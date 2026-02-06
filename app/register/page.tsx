@@ -2,6 +2,7 @@
 import { CustomButton, SectionTitle } from "@/components";
 import { useSession } from "next-auth/react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -80,29 +81,34 @@ const RegisterPage = () => {
   }
   return (
     <div className="bg-white">
-      <SectionTitle title="Register" path="Home | Register" />
+      {/* <SectionTitle title="Register" path="Home | Register" /> */}
       <div className="flex min-h-full flex-1 flex-col justify-center py-12 sm:px-6 lg:px-8 bg-white">
         <div className="flex justify-center flex-col items-center">
-          <h2 className="mt-6 text-center text-2xl leading-9 tracking-tight text-gray-900">
-            Sign up on our website
+          <h2 className="my-3 text-center text-2xl font-semibold leading-9 tracking-tight text-gray-900">
+            Buat Akun
           </h2>
+          <p className="font-normal text-center mb-3 text-gray-500">
+            Dapatkan informasi produk terbaru, penawaran terbaik serta kemudahan
+            bertransaksi.
+          </p>
         </div>
 
         <div className="mt-5 sm:mx-auto sm:w-full sm:max-w-[480px]">
-          <div className="bg-white px-6 py-12 shadow sm:rounded-lg sm:px-12">
+          <div className="bg-white px-6 py-12 shadow sm:rounded-lg sm:px-12 border border-gray-400/20">
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div>
                 <label
                   htmlFor="name"
                   className="block text-sm font-medium leading-6 text-gray-900"
                 >
-                  Name
+                  Nama Depan
                 </label>
                 <div className="mt-2">
                   <input
                     id="name"
                     name="name"
                     type="text"
+                    placeholder="Nama Depan"
                     required
                     className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
                   />
@@ -114,13 +120,14 @@ const RegisterPage = () => {
                   htmlFor="lastname"
                   className="block text-sm font-medium leading-6 text-gray-900"
                 >
-                  Lastname
+                  Nama Belakang
                 </label>
                 <div className="mt-2">
                   <input
                     id="lastname"
                     name="lastname"
                     type="text"
+                    placeholder="Nama Belakang"
                     required
                     className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
                   />
@@ -132,13 +139,14 @@ const RegisterPage = () => {
                   htmlFor="email"
                   className="block text-sm font-medium leading-6 text-gray-900"
                 >
-                  Email address
+                  Email
                 </label>
                 <div className="mt-2">
                   <input
                     id="email"
                     name="email"
                     type="email"
+                    placeholder="example@gmail.com"
                     autoComplete="email"
                     required
                     className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
@@ -158,6 +166,7 @@ const RegisterPage = () => {
                     id="password"
                     name="password"
                     type="password"
+                    placeholder="********"
                     autoComplete="current-password"
                     required
                     className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
@@ -170,13 +179,14 @@ const RegisterPage = () => {
                   htmlFor="confirmpassword"
                   className="block text-sm font-medium leading-6 text-gray-900"
                 >
-                  Confirm password
+                  Konfirmasi password
                 </label>
                 <div className="mt-2">
                   <input
                     id="confirmpassword"
                     name="confirmpassword"
                     type="password"
+                    placeholder="********"
                     autoComplete="current-password"
                     required
                     className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
@@ -210,6 +220,15 @@ const RegisterPage = () => {
                   customWidth="full"
                   textSize="sm"
                 />
+
+                <p className="text-sm mt-6 font-light text-gray-500">
+                  Sudah punya akun?
+                  <Link href="/login">
+                    <span className="font-medium pl-1 text-blue-600 hover:text-blue-700">
+                      Masuk
+                    </span>
+                  </Link>
+                </p>
 
                 <p className="text-red-600 text-center text-[16px] my-4">
                   {error && error}

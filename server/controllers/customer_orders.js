@@ -5,10 +5,7 @@ async function createCustomerOrder(request, response) {
   try {
     const {
       name,
-      lastname,
       phone,
-      email,
-      company,
       adress,
       apartment,
       postalCode,
@@ -16,15 +13,17 @@ async function createCustomerOrder(request, response) {
       city,
       country,
       orderNotice,
+      shippingMethod,
+      paymentMethod,
+      shippingCosts,
+      serviceFee,
       total,
+      orderId,
     } = request.body;
     const corder = await prisma.customer_order.create({
       data: {
         name,
-        lastname,
         phone,
-        email,
-        company,
         adress,
         apartment,
         postalCode,
@@ -32,6 +31,10 @@ async function createCustomerOrder(request, response) {
         city,
         country,
         orderNotice,
+        shippingMethod,
+        paymentMethod,
+        shippingCosts,
+        serviceFee,
         total,
       },
     });
@@ -47,10 +50,7 @@ async function updateCustomerOrder(request, response) {
     const { id } = request.params;
     const {
       name,
-      lastname,
       phone,
-      email,
-      company,
       adress,
       apartment,
       postalCode,
@@ -59,6 +59,8 @@ async function updateCustomerOrder(request, response) {
       city,
       country,
       orderNotice,
+      shippingMethod,
+      paymentMethod,
       total,
     } = request.body;
 
@@ -78,10 +80,7 @@ async function updateCustomerOrder(request, response) {
       },
       data: {
         name,
-        lastname,
         phone,
-        email,
-        company,
         adress,
         apartment,
         postalCode,
@@ -90,6 +89,8 @@ async function updateCustomerOrder(request, response) {
         city,
         country,
         orderNotice,
+        shippingMethod,
+        paymentMethod,
         total,
       },
     });

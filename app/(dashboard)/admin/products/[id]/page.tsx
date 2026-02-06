@@ -1,5 +1,5 @@
 "use client";
-import { CustomButton, DashboardSidebar, SectionTitle } from "@/components";
+import { DashboardSidebar, SectionTitle } from "@/components";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -38,7 +38,7 @@ const DashboardProductDetails = ({
             throw Error("There was an error while deleting product");
           }
         } else {
-          toast.success("Product deleted successfully");
+          toast.success("Produk berhasil dihapus");
           router.push("/admin/products");
         }
       })
@@ -56,7 +56,7 @@ const DashboardProductDetails = ({
       product?.manufacturer === "" ||
       product?.description === ""
     ) {
-      toast.error("You need to enter values in input fields");
+      toast.error("Anda perlu memasukkan nilai input");
       return;
     }
 
@@ -73,7 +73,7 @@ const DashboardProductDetails = ({
           throw Error("There was an error while updating product");
         }
       })
-      .then((data) => toast.success("Product successfully updated"))
+      .then((data) => toast.success("Produk berhasil di update"))
       .catch((error) => {
         toast.error("There was an error while updating product");
       });
@@ -138,12 +138,12 @@ const DashboardProductDetails = ({
     <div className="bg-white flex justify-start max-w-screen-2xl mx-auto xl:h-full max-xl:flex-col max-xl:gap-y-5">
       <DashboardSidebar />
       <div className="flex flex-col gap-y-7 xl:ml-5 w-full max-xl:px-5">
-        <h1 className="text-3xl font-semibold">Product details</h1>
+        <h1 className="text-3xl font-semibold">Detail Produk</h1>
         {/* Product name input div - start */}
         <div>
           <label className="form-control w-full max-w-xs">
             <div className="label">
-              <span className="label-text">Product name:</span>
+              <span className="label-text">Nama Produk</span>
             </div>
             <input
               type="text"
@@ -161,7 +161,7 @@ const DashboardProductDetails = ({
         <div>
           <label className="form-control w-full max-w-xs">
             <div className="label">
-              <span className="label-text">Product price:</span>
+              <span className="label-text">Harga Produk</span>
             </div>
             <input
               type="text"
@@ -178,7 +178,7 @@ const DashboardProductDetails = ({
         <div>
           <label className="form-control w-full max-w-xs">
             <div className="label">
-              <span className="label-text">Manufacturer:</span>
+              <span className="label-text">Asal</span>
             </div>
             <input
               type="text"
@@ -196,7 +196,7 @@ const DashboardProductDetails = ({
         <div>
           <label className="form-control w-full max-w-xs">
             <div className="label">
-              <span className="label-text">Slug:</span>
+              <span className="label-text">Slug (URL)</span>
             </div>
             <input
               type="text"
@@ -217,7 +217,7 @@ const DashboardProductDetails = ({
         <div>
           <label className="form-control w-full max-w-xs">
             <div className="label">
-              <span className="label-text">Is product in stock?</span>
+              <span className="label-text">Apakah stok produk tersedia?</span>
             </div>
             <select
               className="select select-bordered"
@@ -226,8 +226,8 @@ const DashboardProductDetails = ({
                 setProduct({ ...product!, inStock: Number(e.target.value) });
               }}
             >
-              <option value={1}>Yes</option>
-              <option value={0}>No</option>
+              <option value={1}>Iya</option>
+              <option value={0}>Tidak</option>
             </select>
           </label>
         </div>
@@ -236,7 +236,7 @@ const DashboardProductDetails = ({
         <div>
           <label className="form-control w-full max-w-xs">
             <div className="label">
-              <span className="label-text">Category:</span>
+              <span className="label-text">Kategori</span>
             </div>
             <select
               className="select select-bordered"
@@ -303,7 +303,7 @@ const DashboardProductDetails = ({
         <div>
           <label className="form-control">
             <div className="label">
-              <span className="label-text">Product description:</span>
+              <span className="label-text">Deskripsi Produk</span>
             </div>
             <textarea
               className="textarea textarea-bordered h-24"
@@ -316,27 +316,22 @@ const DashboardProductDetails = ({
         </div>
         {/* Product description div - end */}
         {/* Action buttons div - start */}
-        <div className="flex gap-x-2 max-sm:flex-col">
+        <div className="flex gap-x-4 max-sm:flex-col">
           <button
             type="button"
+            className="uppercase bg-blue-500 p-4 text-sm rounded-lg border border-gray-300 font-bold text-white shadow-sm hover:bg-blue-600 hover:text-white focus:outline-none focus:ring-2"
             onClick={updateProduct}
-            className="uppercase bg-blue-500 px-10 py-5 text-lg border border-black border-gray-300 font-bold text-white shadow-sm hover:bg-blue-600 hover:text-white focus:outline-none focus:ring-2"
           >
-            Update product
+            Update Produk
           </button>
           <button
             type="button"
-            className="uppercase bg-red-600 px-10 py-5 text-lg border border-black border-gray-300 font-bold text-white shadow-sm hover:bg-red-700 hover:text-white focus:outline-none focus:ring-2"
+            className="uppercase bg-red-600 p-4 text-sm rounded-lg border border-gray-300 font-bold text-white shadow-sm hover:bg-red-700 hover:text-white focus:outline-none focus:ring-2"
             onClick={deleteProduct}
           >
-            Delete product
+            Hapus Produk
           </button>
         </div>
-        {/* Action buttons div - end */}
-        <p className="text-xl max-sm:text-lg text-error">
-          To delete the product you first need to delete all its records in
-          orders (customer_order_product table).
-        </p>
       </div>
     </div>
   );

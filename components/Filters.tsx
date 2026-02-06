@@ -1,25 +1,16 @@
-// *********************
-// Role of the component: Filters on shop page
-// Name of the component: Filters.tsx
-// Developer: Aleksandar Kuzmanovic
-// Version: 1.0
-// Component call: <Filters />
-// Input parameters: no input parameters
-// Output: stock, rating and price filter
-// *********************
-
 "use client";
 import React, { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
 import { useSortStore } from "@/app/_zustand/sortStore";
 import { usePaginationStore } from "@/app/_zustand/paginationStore";
+import { formatRupiah } from "@/lib/utils";
 
 interface InputCategory {
-  inStock: { text: string, isChecked: boolean },
-  outOfStock: { text: string, isChecked: boolean },
-  priceFilter: { text: string, value: number },
-  ratingFilter: { text: string, value: number },
+  inStock: { text: string; isChecked: boolean };
+  outOfStock: { text: string; isChecked: boolean };
+  priceFilter: { text: string; value: number };
+  ratingFilter: { text: string; value: number };
 }
 
 const Filters = () => {
@@ -32,7 +23,7 @@ const Filters = () => {
   const [inputCategory, setInputCategory] = useState<InputCategory>({
     inStock: { text: "instock", isChecked: true },
     outOfStock: { text: "outofstock", isChecked: true },
-    priceFilter: { text: "price", value: 3000 },
+    priceFilter: { text: "price", value: 100000 },
     ratingFilter: { text: "rating", value: 0 },
   });
   const { sortBy } = useSortStore();
@@ -47,14 +38,16 @@ const Filters = () => {
     params.set("sort", sortBy);
     params.set("page", page.toString());
     replace(`${pathname}?${params}`);
-  }, [inputCategory, sortBy, page]);
+  }, [inputCategory, sortBy, page, replace, pathname]);
 
   return (
     <div>
-      <h3 className="text-2xl mb-2">Filters</h3>
-      <div className="divider"></div>
+      <h3 className="text-2xl py-5 font-semibold border-b-2 border-gray-400/30">
+        Filter
+      </h3>
+      {/* <div className="divider"></div> */}
       <div className="flex flex-col gap-y-1">
-        <h3 className="text-xl mb-2">Availability</h3>
+        <h3 className="text-xl mb-2 mt-5">Ketersediaan</h3>
         <div className="form-control">
           <label className="cursor-pointer flex items-center">
             <input
@@ -71,7 +64,7 @@ const Filters = () => {
               }
               className="checkbox"
             />
-            <span className="label-text text-lg ml-2 text-black">In stock</span>
+            <span className="label-text text-lg ml-2 text-black">Tersedia</span>
           </label>
         </div>
 
@@ -91,21 +84,19 @@ const Filters = () => {
               }
               className="checkbox"
             />
-            <span className="label-text text-lg ml-2 text-black">
-              Out of stock
-            </span>
+            <span className="label-text text-lg ml-2 text-black">Habis</span>
           </label>
         </div>
       </div>
 
       <div className="divider"></div>
       <div className="flex flex-col gap-y-1">
-        <h3 className="text-xl mb-2">Price</h3>
+        <h3 className="text-xl mb-2">Harga</h3>
         <div>
           <input
             type="range"
             min={0}
-            max={3000}
+            max={1000000}
             step={10}
             value={inputCategory.priceFilter.value}
             className="range"
@@ -119,17 +110,19 @@ const Filters = () => {
               })
             }
           />
-          <span>{`Max price: $${inputCategory.priceFilter.value}`}</span>
+          <span>{`Harga Maksimum: ${formatRupiah(
+            inputCategory.priceFilter.value
+          )}`}</span>
         </div>
       </div>
 
       <div className="divider"></div>
 
       <div>
-        <h3 className="text-xl mb-2">Minimum Rating:</h3>
+        <h3 className="text-xl mb-2">Rating</h3>
         <input
           type="range"
-          min={0}
+          min={5}
           max="5"
           value={inputCategory.ratingFilter.value}
           onChange={(e) =>

@@ -2,6 +2,7 @@
 import { CustomButton, SectionTitle } from "@/components";
 import { isValidEmailAddressFormat } from "@/lib/utils";
 import { signIn, useSession } from "next-auth/react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -49,7 +50,7 @@ const LoginPage = () => {
       if (res?.url) router.replace("/");
     } else {
       setError("");
-      toast.success("Successful login");
+      toast.success("Berhasil masuk");
     }
   };
 
@@ -58,29 +59,33 @@ const LoginPage = () => {
   }
   return (
     <div className="bg-white">
-      <SectionTitle title="Login" path="Home | Login" />
+      {/* <SectionTitle title="Login" path="Home | Login" /> */}
       <div className="flex min-h-full flex-1 flex-col justify-center py-12 sm:px-6 lg:px-8 bg-white">
         <div className="sm:mx-auto sm:w-full sm:max-w-md">
-          <h2 className="mt-6 text-center text-2xl font-normal leading-9 tracking-tight text-gray-900">
-            Sign in to your account
+          <h2 className="my-3 text-center text-2xl font-semibold leading-9 tracking-tight text-gray-900">
+            Masuk
           </h2>
+          <p className="font-normal text-center text-gray-500">
+            Masukkan Email dan Password Anda.
+          </p>
         </div>
 
         <div className="mt-5 sm:mx-auto sm:w-full sm:max-w-[480px]">
-          <div className="bg-white px-6 py-12 shadow sm:rounded-lg sm:px-12">
+          <div className="bg-white px-6 py-12 shadow sm:rounded-lg sm:px-12 border border-gray-400/20">
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div>
                 <label
                   htmlFor="email"
                   className="block text-sm font-medium leading-6 text-gray-900"
                 >
-                  Email address
+                  Email
                 </label>
                 <div className="mt-2">
                   <input
                     id="email"
                     name="email"
                     type="email"
+                    placeholder="example@gmail.com"
                     autoComplete="email"
                     required
                     className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
@@ -100,6 +105,7 @@ const LoginPage = () => {
                     id="password"
                     name="password"
                     type="password"
+                    placeholder="********"
                     autoComplete="current-password"
                     required
                     className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
@@ -126,9 +132,9 @@ const LoginPage = () => {
                 <div className="text-sm leading-6">
                   <a
                     href="#"
-                    className="font-semibold text-black hover:text-black"
+                    className="font-semibold text-black hover:text-gray-500"
                   >
-                    Forgot password?
+                    Lupa password?
                   </a>
                 </div>
               </div>
@@ -136,7 +142,7 @@ const LoginPage = () => {
               <div>
                 <CustomButton
                   buttonType="submit"
-                  text="Sign in"
+                  text="Masuk"
                   paddingX={3}
                   paddingY={1.5}
                   customWidth="full"
@@ -155,7 +161,7 @@ const LoginPage = () => {
                 </div>
                 <div className="relative flex justify-center text-sm font-medium leading-6">
                   <span className="bg-white px-6 text-gray-900">
-                    Or continue with
+                    atau masuk dengan
                   </span>
                 </div>
               </div>
@@ -196,6 +202,16 @@ const LoginPage = () => {
                   </span>
                 </button>
               </div>
+
+              <p className="mt-6 text-sm font-light text-gray-500">
+                Belum punya akun?
+                <Link href="/register">
+                  <span className="font-medium pl-1 text-blue-600 hover:text-blue-700">
+                    Daftar di sini
+                  </span>
+                </Link>
+              </p>
+
               <p className="text-red-600 text-center text-[16px] my-4">
                 {error && error}
               </p>
